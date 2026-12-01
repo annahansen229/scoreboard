@@ -35,6 +35,12 @@ public interface Penalty extends NumberedScoreBoardEventProvider<Penalty> {
     public static final Value<Official> CALLING_OFFICIAL = new Value<>(Official.class, "CallingOfficial", null, props);
     public static final Value<OfficialPosition> CALLING_POSITION =
         new Value<>(OfficialPosition.class, "CallingPosition", null, props);
+    public static final Value<Boolean> REMOVED = new Value<>(Boolean.class, "Removed", false, props);
+    public static final Value<String> REMOVED_REASON = new Value<>(String.class, "RemovedReason", "", props);
+    public static final Value<Official> REMOVED_BY_OFFICIAL = new Value<>(Official.class, "RemovedByOfficial", null, props);
+    public static final Value<OfficialPosition> REMOVED_BY_POSITION =
+        new Value<>(OfficialPosition.class, "RemovedByPosition", null, props);
+    
 
     public static final Command REMOVE = new Command("Remove", props);
 }
