@@ -296,7 +296,21 @@
       </div>
       <div class="sbGroup">
         <button sbClass="sbActive: Served" sbSet="ForceServed: !elem.hasClass('sbActive')">Served</button>
-        <button sbSet="Remove" sbCall="sbCloseDialog">Delete</button>
+        <button sbCall="pltRemovePenalty">Remove</button>
+        <select sbClass="sbHide:Removed: !" sbControl="RemoveReason">
+          <option value=""></option>
+          <option>Entered in Error</option>
+          <option>On Official Review</option>
+          <option>Rescinded</option>
+        </select>
+        <select class="sbHide: RemoveReason: pltIsNotRescinded" sbControl="RemovedByPosition">
+          <option value=""></option>
+          <option
+            sbForeach="OfficialPosition"
+            sbAttr="value: Id"
+            sbProp="textContent: Name, CurrentOfficialName: cbeGetOtherOfficialPositionOptionText | selected: p.CallingPosition, p.CallingOfficial: pltIsRemovedByPositionSelected">
+          </option>
+        </select>
       </div>
     </div>
     <div class="sbSegment CalledBy" sbPrefix="p:[*]" sbInclude="/components/called-by-editor/"></div>

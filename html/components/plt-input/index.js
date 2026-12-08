@@ -410,3 +410,19 @@ function pltSubable(k) {
 function pltNoUnend(k, v) {
   return isTrue(v) || WS.state[k.upTo('Fielding') + '.CurrentBoxTrip'] == null;
 }
+
+function pltRemovePenalty(k, v, elem) {
+  // 
+
+  
+}
+
+function pltIsRemovedByPositionSelected (k, v, elem) {
+  const thisOption = elem.attr('value')
+  const removedByPosition = WS.state[_getPenaltyStatePath(elem) + '.RemovedByPosition']
+  return thisOption == removedByPosition
+}
+
+function pltIsNotRescinded(k, v, elem) {
+  return WS.state[_getPenaltyStatePath(elem) + '.RemoveReason'] != "Rescinded"
+}
